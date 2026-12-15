@@ -1,0 +1,8 @@
+.vercel/
+attachments/
+.grok/
+.github/modernize/
+node_modules/
+.env
+.env.*
+!.env.example.node_modules.lock
