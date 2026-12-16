@@ -18,6 +18,10 @@ export const Route = createRootRoute({
       },
       { name: "author", content: "Hari Vignesh L." },
       { name: "theme-color", content: "#fbfaf7" },
+      {
+        name: "google-site-verification",
+        content: "iFtYloo9dAf-jVrKUPsfz9GN0E8mCq1Jn0TO4SQZ_Mw",
+      },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
