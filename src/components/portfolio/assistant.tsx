@@ -251,10 +251,10 @@ export function Assistant() {
     } catch {
       const localReply = answerFromPortfolio(text);
       setOffline(true);
-      setMessages((current) => [
-        ...current.filter((m) => !(m.role === "assistant" && m.content === "")),
-        { role: "assistant" as const, content: localReply },
-      ].slice(-12));
+      setNotice("Offline mode · answered from Hari's portfolio data.");
+      setMessages((current) =>
+        [...current, { role: "assistant" as const, content: localReply }].slice(-12),
+      );
     } finally {
       setPending(false);
       setStreaming(false);

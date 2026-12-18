@@ -113,7 +113,12 @@ export function ContactSection() {
       };
 
       if (!res.ok || !data.ok) {
-        if (data.code === "not_configured" || res.status === 503) {
+        if (
+          data.code === "not_configured" ||
+          res.status === 503 ||
+          res.status === 404 ||
+          res.status === 405
+        ) {
           const { gmailUrl, mailtoUrl } = buildComposedUrls();
           const isMobile =
             window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
