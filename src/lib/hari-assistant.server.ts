@@ -505,9 +505,9 @@ export async function handleHealthRequest(request: Request) {
     }
     const live = await liveReply([], true);
     const body: HealthBody = {
-      provider: "provider" in live ? live.provider : primary.id,
+      provider: ("provider" in live ? live.provider : primary.id) ?? null,
       keyPresent: true,
-      model: "model" in live ? live.model : model,
+      model: ("model" in live ? live.model : model) ?? null,
       test: "reply" in live ? "ok" : "fail",
       configured: names,
       fallback: "portfolio",

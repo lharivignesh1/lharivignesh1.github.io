@@ -1,3 +1,4 @@
+import { answerFromPortfolio } from "@/lib/chat-fallback";
 import { CHAT_CHIPS, RECRUITER_PROMPT } from "@/lib/chat-public";
 import { Check, Copy, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
@@ -136,7 +137,8 @@ export function Assistant() {
     const narrow = window.matchMedia("(max-width: 720px)").matches;
     const previous = document.body.style.overflow;
     if (narrow) document.body.style.overflow = "hidden";
-    const onKey = (event: KeyboardEvent) => {
+    const launchEl = launch.current;
+    const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
       }
@@ -153,7 +155,7 @@ export function Assistant() {
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
-      launch.current?.focus();
+      launchEl?.focus();
     };
   }, [open]);
 
@@ -245,9 +247,14 @@ export function Assistant() {
       if (!data.reply) throw new Error(data.error || "empty");
       setOffline(data.mode === "offline");
       setNotice(data.notice || "");
-      setMessages((current) => [...current, { role: "assistant", content: data.reply as string }].slice(-12));
+      setMessages((current) => [...current, { role: "assistant" as const, content: data.reply as string }].slice(-12));
     } catch {
-      setError("The connection dropped. Retry, or email Hari directly.");
+      const localReply = answerFromPortfolio(text);
+      setOffline(true);
+      setMessages((current) => [
+        ...current.filter((m) => !(m.role === "assistant" && m.content === "")),
+        { role: "assistant" as const, content: localReply },
+      ].slice(-12));
     } finally {
       setPending(false);
       setStreaming(false);

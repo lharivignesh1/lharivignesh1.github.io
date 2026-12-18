@@ -1,320 +1,365 @@
-/** Edit projects, links and copy here. Live URLs come from the public GitHub READMEs. */
+/**
+ * Single editable source of truth for Hari Vignesh L.'s portfolio content.
+ * Edit copy, projects, experience, design works, certifications, and links here.
+ */
 
 export const profile = {
   name: "Hari Vignesh L.",
-  short: "Hari Vignesh",
+  shortName: "HARI VIGNESH L.",
+  monogram: "HV",
   college: "Rajalakshmi Engineering College",
-  degree: "B.Tech — Artificial Intelligence and Data Science",
-  period: "2025–2029",
+  collegeShort: "REC",
+  degree: "B.Tech Artificial Intelligence and Data Science",
+  period: "2025-2029",
   cgpa: "9.81",
-  location: "Thandalam, Chennai – 600128, Tamil Nadu, India",
-  phone: "8870380083",
-  phoneDisplay: "88703 80083",
+  location: "Thandalam, Chennai - 600128, Tamil Nadu, India",
+  locationShort: "Chennai, India",
+  phone: "9952854282",
+  phoneDisplay: "+91 99528 54282",
   email: "lharivignesh1@gmail.com",
-  github: "https://github.com/lharivignesh1",
   linkedin: "https://www.linkedin.com/in/lharivignesh1",
-  instagram: "https://www.instagram.com/lharivignesh1/",
+  github: "https://github.com/lharivignesh1",
+  website: "https://www.lharivignesh1.cv",
   resumePdf: "/resume/Hari-Vignesh-L.pdf",
-  portrait: "/portrait/hari.jpg",
+  portrait: "/portrait/hari-vignesh-l-ai-developer.jpg",
+  portraitFallback: "/portrait/hari.jpg",
   heroVideo: "/media/hari-hero.webm",
   heroPoster: "/media/hari-hero-poster.png",
-  philosophy: ["Learn", "Build", "Create", "Innovate"] as const,
-  languages: ["English", "Tamil"] as const,
+  ogImage: "https://www.lharivignesh1.cv/og.jpg",
+  philosophy: "Learn. Build. Create. Innovate.",
+  heroSubtitle: "AI DEVELOPER • FULL-STACK DEVELOPER • GRAPHIC DESIGNER",
+  heroIntro:
+    "Building intelligent AI systems, full-stack web applications, and high-impact visual experiences.",
   roles: [
     "AI & Data Science Student",
     "AI Developer",
     "Full-Stack Developer",
     "Graphic Designer",
     "UI/UX Enthusiast",
+    "Technology Innovator",
   ],
-};
+  bio: "I am Hari Vignesh L., an Artificial Intelligence and Data Science student at Rajalakshmi Engineering College, passionate about building intelligent applications, exploring emerging technologies, and transforming creative ideas into practical solutions. My interests span Artificial Intelligence, Machine Learning, Full-Stack Development, Data Analytics, UI/UX Design and Graphic Design. I enjoy developing projects that solve real-world problems, experimenting with AI-powered technologies and designing intuitive digital experiences. Beyond development, I contribute to college communities through graphic design, technical initiatives, collaborative projects and innovation-driven activities. I believe in learning by building, experimenting beyond conventional boundaries, and continuously improving my technical and creative abilities.",
+  contactIntro:
+    "Every great project starts with a conversation. Let's connect and build something exceptional. I typically respond within 24 business hours. Available for direct hire on contracting, full-time, or remote projects.",
+  stats: [
+    { value: "9.81", label: "CGPA", sub: "B.Tech AI & DS" },
+    { value: "13", label: "Projects", sub: "AI, Web & Vision" },
+    { value: "450+", label: "Students", sub: "Presented To" },
+    { value: "6", label: "Hackathons", sub: "& Tech Events" },
+  ],
+} as const;
 
-export type ProjectStatus = "Completed" | "In progress" | "Concept";
-export type ProjectFilter = "AI" | "Full-Stack" | "Data" | "EdTech" | "Security";
+export const seo = {
+  title: "Hari Vignesh L | AI Developer, Full-Stack Developer & Graphic Designer",
+  description:
+    "Explore the portfolio of Hari Vignesh L, Artificial Intelligence and Data Science student at Rajalakshmi Engineering College, Chennai. Discover AI projects, software development, technical achievements, internships and graphic design.",
+  canonical: "https://www.lharivignesh1.cv/",
+  resumeTitle: "Resume | Hari Vignesh L — AI Developer & Full-Stack Developer",
+  resumeDescription:
+    "View and download the resume of Hari Vignesh L, B.Tech AI & Data Science student at Rajalakshmi Engineering College, Chennai.",
+  resumeCanonical: "https://www.lharivignesh1.cv/resume",
+  googleSiteVerification: "iFtYloo9dAf-jVrKUPsfz9GN0E8mCq1Jn0TO4SQZ_Mw",
+} as const;
 
-export type Project = {
+export const navItems = [
+  { href: "#home", label: "HOME" },
+  { href: "#about", label: "ABOUT" },
+  { href: "#projects", label: "PROJECTS" },
+  { href: "#design", label: "DESIGN" },
+  { href: "#experience", label: "EXPERIENCE" },
+  { href: "#contact", label: "CONTACT" },
+] as const;
+
+export type ProjectStatus = "Completed" | "In progress" | "Concept" | "Exploration";
+export type ProjectMicroAnim = "chat" | "yolo" | "map" | "seats" | "chart" | "hand" | "shield";
+
+export interface ProjectItem {
+  number: string;
   title: string;
   category: string;
-  filter: ProjectFilter;
   status: ProjectStatus;
-  featured: boolean;
+  featured?: boolean;
   summary: string;
-  objective: string;
   tech: string[];
   features: string[];
-  note?: string;
   github: string;
   live?: string;
   team?: string;
-};
+  note?: string;
+  microAnim: ProjectMicroAnim;
+}
 
-const gh = (repo: string) => `https://github.com/lharivignesh1/${repo}`;
-const search = (q: string) =>
-  `https://github.com/lharivignesh1?tab=repositories&q=${encodeURIComponent(q)}`;
+const ghSearch = (keyword: string) =>
+  `https://github.com/lharivignesh1?tab=repositories&q=${encodeURIComponent(keyword)}`;
 
-export const projects: Project[] = [
+export const projects: ProjectItem[] = [
   {
-    title: "SmartTravel System",
-    category: "Computer vision · Safety",
-    filter: "AI",
-    status: "Completed",
-    featured: true,
-    summary:
-      "Real-time railway and road obstacle detection for vehicles, animals, pedestrians and fallen trees, with warnings before an accident.",
-    objective:
-      "Improve transportation safety through intelligent obstacle detection and live monitoring.",
-    tech: ["Python", "OpenCV", "Ultralytics YOLO", "NumPy"],
-    features: [
-      "Live video processing from a front-facing camera",
-      "Railway and road obstacle detection",
-      "Vehicles, animals, pedestrians and fallen trees",
-      "Immediate warning when the path is blocked",
-    ],
-    github: gh("SmartTravel-System"),
-  },
-  {
-    title: "Smart Ambulance Management",
-    category: "Healthcare · Full-stack",
-    filter: "Full-Stack",
-    status: "Completed",
-    featured: true,
-    summary:
-      "Finds the nearest hospital from a live ambulance location, sorts by distance and shows the route with travel time.",
-    objective: "Reduce emergency response time with location-based hospital discovery.",
-    tech: ["JavaScript", "Firebase", "Firestore", "Leaflet.js", "OSRM"],
-    features: [
-      "Hospital registration and information management",
-      "Real-time ambulance location",
-      "Interactive OpenStreetMap",
-      "Distance sorting, route navigation and ETA",
-      "Firebase authentication and Firestore",
-    ],
-    github: gh("Smart-Ambulance-Management-System"),
-    live: "https://ambulance-app-14fc3.web.app",
-  },
-  {
-    title: "BusMate",
-    category: "Campus transport · Full-stack",
-    filter: "Full-Stack",
-    status: "Completed",
-    featured: true,
-    summary:
-      "College bus booking with seat selection, OTP boarding checks, and separate student, driver, parent and admin flows.",
-    objective:
-      "Digitise college bus reservations and the handoff between students, drivers, parents and admins.",
-    tech: ["Java", "MySQL", "JDBC", "Maven", "HTML", "CSS", "JavaScript"],
-    features: [
-      "Morning and return trip selection with pickup areas",
-      "Interactive seat map and one active seat per student",
-      "OTP verification, booking history and cancellation",
-      "Driver boarding checks and bus-specific passenger lists",
-      "Admin tools for buses, students and bookings",
-      "Parent notification for transportation updates",
-    ],
-    team: "Built with Harshini, Harshita and Jikshita.",
-    github: gh("BusMate_New"),
-  },
-  {
-    title: "Research Paper Summarizer and Translator Agent",
-    category: "Agentic AI · Botathon",
-    filter: "AI",
-    status: "Completed",
-    featured: false,
-    summary:
-      "Agentic workflow for structured paper summaries, document-grounded Q&A and translation.",
-    objective: "Built for the REC-AIX 2026 Agentic AI Botathon.",
-    tech: ["UiPath Maestro", "Agentic AI", "Document Intelligence"],
-    features: [
-      "Structured summaries of research papers",
-      "Document-grounded question answering",
-      "Translation of paper content",
-    ],
-    note: "Described from the resume. A public repository was not listed for this botathon build.",
-    github: search("paper summarizer"),
-  },
-  {
+    number: "01",
     title: "Teddy AI",
-    category: "AI assistant",
-    filter: "AI",
+    category: "AI Assistant / 3D Tech",
     status: "Completed",
-    featured: false,
     summary:
-      "A friendly companion that chats, helps with study, tells stories and runs small games and quizzes.",
-    objective: "Combine conversational AI with a warm, approachable interface.",
-    tech: ["TypeScript", "Conversational AI"],
+      "Conversational AI assistant with a friendly Teddy Bear personality featuring natural-language chat, voice interaction, games, and 3D experiments.",
+    tech: ["Python", "Conversational AI", "3D", "Frontend"],
     features: [
-      "Natural chat with a teddy-bear personality",
-      "Study help and simple explanations",
-      "Stories, games, quizzes and a bedtime mode",
+      "Natural-language chat with a friendly Teddy Bear personality",
+      "Voice interaction support",
+      "Interactive games and quizzes",
+      "Reminders and glassmorphism UI",
+      "3D object generation experiments",
     ],
-    note: "Described from the public repository. Voice, reminders and 3D experiments are directions, not claimed as shipped features.",
-    github: gh("Teddy-Ai"),
+    github: ghSearch("Teddy"),
+    microAnim: "chat",
   },
   {
+    number: "02",
+    title: "SmartTravel System",
+    category: "Computer Vision / Transportation Safety",
+    status: "Completed",
+    featured: true,
+    summary:
+      "AI railway and road safety detection that identifies obstacles in real time and alerts operators before accidents occur.",
+    tech: ["Python", "OpenCV", "Ultralytics YOLO", "NumPy", "Deep Learning"],
+    features: [
+      "Real-time object detection on live video streams",
+      "Railway and road obstacle identification",
+      "Detects vehicles, animals, pedestrians, and fallen trees",
+      "Live video processing with instant warning generation",
+    ],
+    github: ghSearch("SmartTravel"),
+    microAnim: "yolo",
+  },
+  {
+    number: "03",
+    title: "Smart Ambulance Management System",
+    category: "Healthcare Tech / Full-Stack",
+    status: "Completed",
+    featured: true,
+    summary:
+      "Helps ambulance drivers locate nearby hospitals fast with real-time tracking, distance sorting, and live route navigation.",
+    tech: ["HTML", "CSS", "JavaScript", "Firebase", "Firestore", "Leaflet.js", "OpenStreetMap", "OSRM", "Geolocation API"],
+    features: [
+      "Hospital registration and management",
+      "Real-time ambulance location tracking",
+      "Interactive OpenStreetMap with nearest hospital lookup",
+      "Distance-based sorting, route navigation, and ETA",
+      "Firebase Authentication and Firestore backend",
+    ],
+    github: ghSearch("Ambulance"),
+    live: "https://ambulance-app-14fc3.web.app",
+    microAnim: "map",
+  },
+  {
+    number: "04",
+    title: "BusMate",
+    category: "Smart College Bus Booking System",
+    status: "Completed",
+    featured: true,
+    summary:
+      "Full-stack college bus booking system with interactive seat selection, OTP boarding verification, and multi-role workflows.",
+    tech: ["Java", "MySQL", "HTML", "CSS", "JavaScript", "Maven", "JDBC"],
+    features: [
+      "Student module: login, morning/return trips, pickup area, interactive seat selection, one active seat per student, cancellation, OTP verification, history",
+      "Driver module: bus-specific student lists, boarding verification, OTP, clear trip data",
+      "Parent notifications for trip updates",
+      "Admin module: buses, students, bookings, and live monitoring",
+    ],
+    team: "Team project with Harshini, Harshita, and Jikshita",
+    github: ghSearch("BusMate"),
+    microAnim: "seats",
+  },
+  {
+    number: "05",
     title: "Smart Patrolling System",
-    category: "Machine learning · Analytics",
-    filter: "Data",
+    category: "ML / Analytics",
     status: "Completed",
-    featured: false,
     summary:
-      "Crime-pattern analysis and predictive modelling on the UCI Communities and Crime dataset to highlight higher-risk areas.",
-    objective: "Explore how analytics can support smarter public-safety planning.",
-    tech: ["Python", "Pandas", "NumPy", "Matplotlib"],
+      "Crime pattern analysis, preprocessing, predictive modelling, and high-risk area visualisation on the UCI Communities and Crime dataset.",
+    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "ML"],
     features: [
-      "Dataset preprocessing and pattern exploration",
-      "Predictive analysis of community crime data",
-      "Visuals for areas that may need more attention",
+      "UCI Communities and Crime dataset preprocessing",
+      "Crime pattern analysis and predictive modelling",
+      "Data visualisation and high-risk area identification",
     ],
-    github: gh("Smart-Patrol-System"),
+    github: ghSearch("Patrol"),
+    microAnim: "chart",
   },
   {
+    number: "06",
     title: "AI AirCanvas",
-    category: "Computer vision",
-    filter: "AI",
+    category: "Computer Vision / HCI",
     status: "Completed",
-    featured: false,
-    summary: "Draw in the air with hand gestures, using a webcam and real-time finger tracking.",
-    objective: "A touch-free drawing surface built with computer vision.",
+    summary:
+      "Draw in the air using hand gestures with real-time webcam hand tracking and finger gesture recognition.",
     tech: ["Python", "OpenCV", "MediaPipe"],
     features: [
       "Real-time hand tracking",
       "Finger gesture recognition",
-      "Virtual drawing from the webcam",
+      "Touch-free webcam drawing interaction",
     ],
-    github: gh("AirCanvas"),
+    github: ghSearch("AirCanvas"),
+    microAnim: "hand",
   },
   {
+    number: "07",
     title: "REC Smart Transport",
-    category: "Campus assistant",
-    filter: "AI",
+    category: "AI Assistant / Automation",
     status: "Completed",
-    featured: false,
     summary:
-      "Students enter a destination and a return time and get the matching Rajalakshmi Engineering College bus number.",
-    objective: "Make college bus information faster to look up than scanning route lists by hand.",
+      "Helps REC students access college bus information through a conversational interface, with UiPath RPA integration planned.",
     tech: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
     features: [
-      "Destination-based bus lookup",
-      "Return slots such as 3:15 PM and 5:05 PM",
-      "Responsive interface hosted on Render",
+      "Conversational interface for REC college bus routes",
+      "Fast lookup of bus numbers and timings",
+      "UiPath RPA integration planned",
     ],
-    note: "UiPath was a planned automation direction and is not part of the live site.",
-    github: gh("REC-Smart-Transport"),
+    github: ghSearch("Transport"),
     live: "https://rec-smart-transport.onrender.com",
+    microAnim: "chat",
   },
   {
+    number: "08",
     title: "ThinkRoute",
-    category: "EdTech · In progress",
-    filter: "EdTech",
+    category: "EdTech / AI",
     status: "In progress",
-    featured: false,
-    summary: "An AI learning platform concept for more personal, interactive study.",
-    objective: "Help learners move through material with guidance instead of a static syllabus.",
-    tech: ["AI", "EdTech"],
+    summary:
+      "AI-powered learning platform concept designed for interactive, personalised study paths and guided learning.",
+    tech: ["AI", "EdTech", "Personalised Learning"],
     features: [
-      "Personalised learning assistance",
-      "Interactive study flows",
-      "Educational content workflows",
+      "Interactive personalised learning workflows",
+      "AI-assisted concept exploration",
+      "Adaptive study guidance",
     ],
-    note: "Ongoing. No public repository was found under this name, so the link searches GitHub.",
-    github: search("ThinkRoute"),
+    github: ghSearch("ThinkRoute"),
+    microAnim: "chart",
   },
   {
+    number: "09",
     title: "RC Campus",
-    category: "Campus commerce",
-    filter: "Full-Stack",
+    category: "E-Commerce / Full-Stack",
     status: "In progress",
-    featured: false,
-    summary: "RC Mart for stationery and RC Cafe for food ordering, aimed at campus life.",
-    objective: "A small digital shop and cafe for students on campus.",
+    summary:
+      "Campus commerce platform combining RC Mart (digital stationery store) and RC Cafe (food ordering) for students.",
     tech: ["React", "Firebase", "Firestore", "JavaScript", "CSS"],
-    features: ["Stationery store flow for RC Mart", "Food ordering flow for RC Cafe"],
-    note: "In progress. The GitHub link searches the profile for a matching repository.",
-    github: search("campus"),
+    features: [
+      "RC Mart digital stationery store",
+      "RC Cafe campus food ordering",
+      "Firestore-backed order management",
+    ],
+    github: ghSearch("Campus"),
+    microAnim: "seats",
   },
   {
+    number: "10",
     title: "DataWar",
-    category: "Analytics · Concept",
-    filter: "Data",
+    category: "Data Analytics / AI",
     status: "Concept",
-    featured: false,
     summary:
-      "A local AI agent idea: upload an Excel file and get cleaned data, charts and a short read of what matters.",
-    objective: "Make first-pass analytics less manual for spreadsheet data.",
-    tech: ["Python", "Pandas", "NumPy", "Excel"],
+      "Local AI analytics agent concept: upload Excel spreadsheets for automated cleaning, statistics, dashboards, and insights.",
+    tech: ["Python", "Pandas", "NumPy", "Local AI"],
     features: [
-      "Excel upload",
-      "Cleaning and basic statistics",
-      "Dashboards, charts and recommendations",
+      "Excel file upload and automated data cleaning",
+      "Statistical summaries and dashboards",
+      "Visualisations and actionable insights",
     ],
-    note: "Concept only. These features are planned, not a finished product.",
-    github: search("DataWar"),
+    github: ghSearch("DataWar"),
+    microAnim: "chart",
   },
   {
+    number: "11",
     title: "URLens",
-    category: "Security · Extension",
-    filter: "Security",
-    status: "In progress",
-    featured: false,
-    summary: "An offline Chrome extension idea for flagging suspicious and phishing URLs.",
-    objective: "Check a link in the browser without sending it to a remote service.",
-    tech: ["HTML", "JavaScript"],
-    features: [
-      "URL inspection in the browser",
-      "Suspicious and phishing-style link signals",
-      "Offline analysis",
-    ],
-    note: "Repository exists. Treat detection quality as a work in progress, not a security product.",
-    github: gh("URLens-lh"),
-  },
-  {
-    title: "HariTunes",
-    category: "Music UI · Exploration",
-    filter: "EdTech",
-    status: "In progress",
-    featured: false,
-    summary:
-      "A music-app interface exploring an ad-free listening layout and how a third-party catalog might be wired in.",
-    objective: "Study the interface of a music player without claiming a licensed catalog.",
-    tech: ["Kotlin", "UI"],
-    features: ["Player-style interface", "Exploration of catalog integration"],
-    note: "This is a UI exploration. It does not stream licensed music.",
-    github: gh("HariTunes"),
-  },
-  {
-    title: "Gemini Java Agent",
-    category: "AI agents",
-    filter: "AI",
+    category: "Cybersecurity / Browser Extension",
     status: "Concept",
-    featured: false,
     summary:
-      "An agent idea that fetches coding problems, drafts a solution with Gemini, runs tests and reviews the result.",
-    objective: "Explore automated practice on programming problems, with a person still in the loop.",
+      "Offline Chrome extension concept that inspects URLs locally to flag suspicious or phishing links without external tracking.",
+    tech: ["Chrome Extension", "JavaScript", "Cybersecurity"],
+    features: [
+      "Offline URL inspection in the browser",
+      "Phishing and suspicious link detection",
+      "Privacy-first local analysis",
+    ],
+    github: ghSearch("URLens"),
+    microAnim: "shield",
+  },
+  {
+    number: "12",
+    title: "HariTunes",
+    category: "Music Web App",
+    status: "Exploration",
+    summary:
+      "Attractive ad-free music app UI exploration and research into integrating third-party music services.",
+    tech: ["React", "UI/UX", "Audio Web UI"],
+    features: [
+      "Ad-free music player interface exploration",
+      "Research into third-party music service integration",
+    ],
+    note: "UI exploration and technical research; does not claim licensed music streaming.",
+    github: ghSearch("HariTunes"),
+    microAnim: "chart",
+  },
+  {
+    number: "13",
+    title: "Hackerrank Gemini Java Agent",
+    category: "AI Agents / Automation",
+    status: "Completed",
+    summary:
+      "Autonomous coding agent that fetches problems, generates Java solutions with Gemini API, runs test cases, and automates validated submissions.",
     tech: ["Java", "Python", "Gemini API"],
     features: [
-      "Fetch and select a coding problem",
-      "Draft a solution",
-      "Run tests and evaluate the result",
+      "Fetches coding problems automatically",
+      "Generates solutions using the Gemini API",
+      "Runs test cases and evaluates results",
+      "Automates submission after validation",
     ],
-    note: "Concept. Automatic submission is not claimed. No public repository was found under this name.",
-    github: search("gemini"),
+    github: ghSearch("Gemini"),
+    microAnim: "yolo",
   },
 ];
 
-export const skillGroups: { title: string; items: string[] }[] = [
+export const whatIDo = [
   {
-    title: "Languages",
+    number: "01",
+    title: "AI & Machine Learning",
+    subtitle: "Computer Vision • Deep Learning • AI Agents • RAG",
+    description:
+      "Building real-time YOLO obstacle detection, MediaPipe gesture interfaces, conversational AI assistants, and Gemini-powered autonomous agents.",
+  },
+  {
+    number: "02",
+    title: "Full-Stack Development",
+    subtitle: "React • Java • Flask • Firebase • MySQL",
+    description:
+      "Engineering end-to-end web applications from interactive maps and multi-role booking platforms to REST APIs and real-time cloud backends.",
+  },
+  {
+    number: "03",
+    title: "Data Analytics",
+    subtitle: "Python • Pandas • Power BI • SQL • DAX",
+    description:
+      "Transforming raw datasets into cleaned pipelines, statistical models, and executive dashboards that surface clear, actionable insights.",
+  },
+  {
+    number: "04",
+    title: "UI/UX & Graphic Design",
+    subtitle: "Figma • Canva • Visual Identity • Posters",
+    description:
+      "Crafting cinematic interfaces, event identities, social media campaigns, and promotional visuals for college councils and tech communities.",
+  },
+] as const;
+
+export const skillCategories = [
+  {
+    name: "Languages",
     items: ["Python", "C", "C++", "Java", "JavaScript", "HTML5", "CSS3", "SQL"],
   },
   {
-    title: "AI & machine learning",
+    name: "AI & ML",
     items: [
+      "Artificial Intelligence",
       "Machine Learning",
-      "Deep Learning",
       "Computer Vision",
+      "Deep Learning",
       "Generative AI",
-      "Agentic AI",
-      "Prompt Engineering",
       "AI Agents",
       "Object Detection",
       "NLP",
@@ -323,12 +368,11 @@ export const skillGroups: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: "Frameworks & libraries",
+    name: "Frameworks & Libraries",
     items: [
       "Flask",
       "React",
       "Vite",
-      "Tailwind CSS",
       "OpenCV",
       "MediaPipe",
       "Ultralytics YOLO",
@@ -339,256 +383,363 @@ export const skillGroups: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: "Data & backend",
+    name: "Database & Backend",
+    items: ["MySQL", "PostgreSQL", "Firebase", "Firestore", "REST APIs"],
+  },
+  {
+    name: "Data Analytics",
     items: [
-      "MySQL",
-      "MongoDB",
-      "Firebase",
-      "Firestore",
-      "Supabase",
-      "REST APIs",
-      "Power BI",
+      "Microsoft Power BI",
       "DAX",
       "Excel",
-      "Data cleaning",
-      "SQL analytics",
+      "Data Cleaning",
+      "Data Visualization",
+      "Statistical Analysis",
+      "SQL Analytics",
     ],
   },
   {
-    title: "Design",
+    name: "Design",
     items: [
       "Canva",
       "Figma",
-      "UI/UX",
-      "Poster design",
-      "Social media design",
-      "Visual communication",
-      "Interface design",
+      "UI/UX Design",
+      "Graphic Design",
+      "Poster Design",
+      "Social Media Design",
+      "Visual Communication",
+      "Interface Design",
     ],
   },
   {
-    title: "Tools",
-    items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Maven", "UiPath", "Firebase Hosting", "Render", "Vercel"],
+    name: "Dev Tools",
+    items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Maven", "Firebase Hosting", "Render"],
   },
-];
+] as const;
 
-export const experience: {
-  role: string;
-  org: string;
-  meta: string;
-  points: string[];
-  href?: string;
-  hrefLabel?: string;
-}[] = [
-  {
-    role: "Data Analytics Intern",
-    org: "DVein Innovations Pvt. Ltd.",
-    meta: "Internship",
-    points: ["Data analytics internship."],
-  },
-  {
-    role: "Python Programming",
-    org: "CodeAlpha",
-    meta: "Internship tasks · codealpha_tasks",
-    points: [
-      "Python programming tasks completed for the internship.",
-      "The work is public in the codealpha_tasks repository.",
-    ],
-    href: gh("codealpha_tasks"),
-    hrefLabel: "View repository",
-  },
-];
+export const talentChipsRow1 = [
+  "Python",
+  "Java",
+  "React",
+  "TypeScript",
+  "OpenCV",
+  "Ultralytics YOLO",
+  "MediaPipe",
+  "Flask",
+  "Firebase",
+  "Firestore",
+  "MySQL",
+  "PostgreSQL",
+  "Leaflet.js",
+  "RAG",
+  "Vector Search",
+  "AI Agents",
+] as const;
 
-export const designs: { src: string; title: string; kind: string; caption: string }[] = [
-  {
-    src: "/designs/work-1.jpg",
-    title: "Weekend Quiz Contest",
-    kind: "Event",
-    caption: "IIC REC Instagram stories quiz. Saturday and Sunday challenge poster.",
-  },
-  {
-    src: "/designs/work-2.jpg",
-    title: "National Energy Conservation Day",
-    kind: "Awareness",
-    caption: "14 December poster for IIC REC. Conserve today, power tomorrow.",
-  },
-  {
-    src: "/designs/work-8.jpg",
-    title: "Battle Arena",
-    kind: "Event",
-    caption: "Esports tournament poster with prize pool, rules and a 26 May slot.",
-  },
-  {
-    src: "/designs/work-4.jpg",
-    title: "World Food Day",
-    kind: "Social",
-    caption: "Leo Club poster. Better food, better future. 16 October.",
-  },
-  {
-    src: "/designs/work-5.jpg",
-    title: "Every Grain Matters",
-    kind: "Social",
-    caption: "A darker World Food Day poster for Leo Club. Food is a right, not a privilege.",
-  },
-  {
-    src: "/designs/work-3.jpg",
-    title: "Game Day",
-    kind: "Event",
-    caption: "American football match poster for Saturday 25 October.",
-  },
-  {
-    src: "/designs/work-6.jpg",
-    title: "Porsche 911 GT3 RS",
-    kind: "Branding",
-    caption: "Product poster study: detail frames, specs and a single strong colour.",
-  },
-  {
-    src: "/designs/work-7.jpg",
-    title: "Ganesh Chaturthi",
-    kind: "Social",
-    caption: "Festival greeting poster. Happiness, wisdom and new beginnings.",
-  },
-];
+export const talentChipsRow2 = [
+  "Figma",
+  "Canva",
+  "Power BI",
+  "DAX",
+  "Pandas",
+  "NumPy",
+  "Matplotlib",
+  "HTML5",
+  "CSS3",
+  "JavaScript",
+  "SQL",
+  "C / C++",
+  "Git & GitHub",
+  "VS Code",
+  "IntelliJ IDEA",
+  "Maven",
+] as const;
 
-export const communities = [
-  {
-    title: "IIC REC 9.0",
-    role: "Core member, Graphic Design",
-    points: [
-      "Institution’s Innovation Council, 2026–2027",
-      "Promotional posters and event creatives",
-      "Social graphics for innovation programmes",
-    ],
-  },
-  {
-    title: "IEEE Computer Society REC",
-    role: "Board member",
-    points: [
-      "IEEE Computer Society, REC Student Chapter",
-      "Technical community work alongside design and projects at REC",
-    ],
-  },
-  {
-    title: "ARQ REC",
-    role: "Associate graphic designer",
-    points: [
-      "Department of Artificial Intelligence and Data Science",
-      "Event posters and promotional material with the creative team",
-      "Team: Mohammed Aathil (lead), Yogeetha Anantharaman (co-lead), Hari Vignesh L and Jennathul Rila J (associates)",
-    ],
-  },
-  {
-    title: "Team DADA · CLICK",
-    role: "Curation team",
-    points: [
-      "C programming learning content for first-year AI & DS students",
-      "Reached all seven sections",
-      "Presented and explained CLICK to 450+ students",
-    ],
-  },
-  {
-    title: "Innovation Ambassador",
-    role: "MIC & AICTE",
-    points: ["Innovation Ambassador with MIC and AICTE."],
-  },
-];
-
-export const engagements: {
+export interface DesignWork {
+  id: string;
   src: string;
   title: string;
-  role: string;
+  category: string;
   caption: string;
-  width: number;
-  height: number;
-}[] = [
+}
+
+export const designWorks: DesignWork[] = [
   {
-    src: "/media/iic-graphic-design.jpg",
-    title: "IIC Graphic Design",
-    role: "Core · 2026–27",
-    caption:
-      "Introduction poster for Hari as IIC Graphic Design core at Rajalakshmi Engineering College. Institution’s Innovation Council, student council 2026–27.",
-    width: 1400,
-    height: 1750,
+    id: "work-1",
+    src: "/designs/work-1.jpg",
+    title: "Weekend Quiz Contest",
+    category: "Instagram Stories",
+    caption: "IIC REC Instagram Stories quiz creative — Saturday and Sunday challenge poster.",
   },
   {
+    id: "work-2",
+    src: "/designs/work-2.jpg",
+    title: "National Energy Conservation Day",
+    category: "Innovation Posters",
+    caption: "14 December awareness poster for IIC REC — Conserve today, power tomorrow.",
+  },
+  {
+    id: "work-3",
+    src: "/designs/work-3.jpg",
+    title: "Game Day",
+    category: "Event Posters",
+    caption: "High-energy sports match poster designed for 25 October.",
+  },
+  {
+    id: "work-4",
+    src: "/designs/work-4.jpg",
+    title: "World Food Day",
+    category: "Social Media Creatives",
+    caption: "Leo Club awareness poster — Better food, better future.",
+  },
+  {
+    id: "work-5",
+    src: "/designs/work-5.jpg",
+    title: "Every Grain Matters",
+    category: "Social Media Creatives",
+    caption: "Dark-toned World Food Day campaign poster for Leo Club.",
+  },
+  {
+    id: "work-6",
+    src: "/designs/work-6.jpg",
+    title: "Porsche 911 GT3 RS",
+    category: "Branding & Logo Concepts",
+    caption: "Editorial automotive poster study focusing on framing, specs, and red accent hierarchy.",
+  },
+  {
+    id: "work-7",
+    src: "/designs/work-7.jpg",
+    title: "Ganesh Chaturthi",
+    category: "Social Media Creatives",
+    caption: "Festival greeting visual celebrating wisdom and new beginnings.",
+  },
+  {
+    id: "work-8",
+    src: "/designs/work-8.jpg",
+    title: "Battle Arena",
+    category: "Technical & Event Designs",
+    caption: "Esports tournament poster featuring prize pool, rules, and schedule.",
+  },
+  {
+    id: "work-9",
+    src: "/media/iic-graphic-design.jpg",
+    title: "IIC 9.0 Graphic Design Core",
+    category: "College Promotional Designs",
+    caption: "Official introduction poster for Core Member, Graphic Design Team, IIC 9.0 REC.",
+  },
+  {
+    id: "work-10",
     src: "/media/ieee-board.jpg",
-    title: "IEEE Computer Society",
-    role: "Board member",
-    caption:
-      "Board profile for the IEEE Computer Society, REC Student Chapter, at Rajalakshmi Engineering College.",
-    width: 1400,
-    height: 2100,
+    title: "IEEE Computer Society REC",
+    category: "College Promotional Designs",
+    caption: "Board profile creative for IEEE Computer Society, REC Student Chapter.",
   },
 ];
 
-export const presentation = {
+export const designCategories = [
+  "All",
+  "Event Posters",
+  "Instagram Stories",
+  "Technical & Event Designs",
+  "College Promotional Designs",
+  "Innovation Posters",
+  "Social Media Creatives",
+  "Branding & Logo Concepts",
+] as const;
+
+export const designRoles = [
+  {
+    organization: "Institution's Innovation Council (IIC 9.0), REC",
+    role: "Core Member, Graphic Design Team",
+    highlights: [
+      "Promotional posters and event creatives",
+      "Social media graphics and visual consistency",
+    ],
+  },
+  {
+    organization: "ARQ REC (AI & DS Department)",
+    role: "Associate Graphic Designer",
+    highlights: [
+      "Team: Mohammed Aathil (Lead), Yogeetha Anantharaman (Co-Lead), Hari Vignesh L & Jennathul Rila J (Associates)",
+      "Event posters, promotional materials, visual identities, and digital content",
+    ],
+  },
+] as const;
+
+export const designCapabilities = [
+  "Event Posters",
+  "Instagram Posts",
+  "Instagram Stories",
+  "Technical Event Designs",
+  "College Promotional Designs",
+  "Innovation and Entrepreneurship Posters",
+  "Social Media Creatives",
+  "UI/UX Concepts",
+  "Branding and Logo Concepts",
+] as const;
+
+export const experiences = [
+  {
+    role: "Data Analytics Intern",
+    organization: "DVein Innovations Pvt. Ltd.",
+    duration: "15-Day Programme",
+    highlights: [
+      "Data analytics fundamentals and practical data handling",
+      "Industry exposure and analytical thinking on real-world data",
+    ],
+  },
+  {
+    role: "UI/UX Design Intern",
+    organization: "InternEzy",
+    duration: "Mentor: Maheswari R J",
+    highlights: [
+      "UI creation and core design principles",
+      "Visual consistency and user experience workflows",
+    ],
+  },
+  {
+    role: "Python Programming Internship Tasks",
+    organization: "CodeAlpha",
+    duration: "GitHub: codealpha_tasks",
+    link: "https://github.com/lharivignesh1?tab=repositories&q=codealpha_tasks",
+    highlights: [
+      "Completed practical Python programming internship tasks",
+      "Published solutions in repository codealpha_tasks",
+    ],
+  },
+] as const;
+
+export const leadership = [
+  {
+    org: "IIC REC 9.0",
+    role: "Core Member, Graphic Design",
+    detail: "Designing promotional posters, event creatives, and social graphics for innovation initiatives.",
+  },
+  {
+    org: "ARQ REC",
+    role: "Associate Graphic Designer",
+    detail: "Department of AI & DS creative team producing event posters, visual identities, and digital content.",
+  },
+  {
+    org: "Team DADA · CLICK Platform",
+    role: "Curation Team & Presenter",
+    detail:
+      "Curated practical C programming learning content for first-year AI & DS students across all seven sections, and presented CLICK to 450+ students.",
+  },
+  {
+    org: "IEEE Computer Society REC",
+    role: "Member / Community",
+    detail: "Contributing to technical community initiatives and student chapter activities at REC.",
+  },
+  {
+    org: "REC Innovation Activities",
+    role: "Student Contributor",
+    detail: "Active participation in technical initiatives, collaborative projects, and innovation-driven campus programmes.",
+  },
+] as const;
+
+export const presentationPhoto = {
   src: "/media/presentation-hall.jpg",
-  title: "Classroom presentation",
+  title: "Presenting CLICK to 450+ Students",
   caption:
-    "Hari at the podium in a Rajalakshmi Engineering College classroom, presenting with Visual Studio Code on the hall display while students follow on their laptops.",
-  width: 800,
-  height: 1066,
+    "Explaining practical C programming and the CLICK platform to first-year AI & DS students across all seven sections at Rajalakshmi Engineering College.",
 };
 
-export const hackathons: { name: string; detail: string; result: "Winner" | "Participation" }[] = [
-  {
-    name: "DREAMOVATION 2.0",
-    detail: "Winner.",
-    result: "Winner",
-  },
+export const hackathons = [
   {
     name: "Adobe University Hackathon 2026",
-    detail: "Participation with Gopika S and Hemanth Kumar Venkatasamy. Problem framing, build and presentation.",
-    result: "Participation",
-  },
-  {
-    name: "REC-AIX 2026",
-    detail: "Participation in the Agentic AI Botathon, including the research-paper summarizer and translator agent.",
-    result: "Participation",
-  },
-  {
-    name: "Odoo x LPU Jalandhar Hackathon 2026",
-    detail: "Participation.",
-    result: "Participation",
-  },
-  {
-    name: "Smart India Hackathon 2026",
-    detail: "Participation.",
-    result: "Participation",
-  },
-  {
-    name: "Phoenix Hacks",
-    detail: "Participation.",
-    result: "Participation",
-  },
-  {
-    name: "Spark Tank Project Expo",
-    detail: "Participation in the college project expo.",
-    result: "Participation",
+    badge: "Participation",
+    detail: "Team: Hari Vignesh L., Gopika S., Hemanth Kumar Venkatasamy.",
   },
   {
     name: "NexBuildOn Hack 2026",
-    detail: "Participation with Team Nova Corps: Jeeva T, Hemanth Kumar Venkatasamy and Ganesh Shankar.",
-    result: "Participation",
+    badge: "Participation",
+    detail: "Team Nova Corps: Hari Vignesh L., Jeeva T., Hemanth Kumar Venkatasamy, Ganesh Shankar.",
   },
   {
     name: "BioFuture 2026",
-    detail: "Participation. Organised by InnovaTex and hosted on Unstop.",
-    result: "Participation",
+    badge: "Participation",
+    detail: "Organised by InnovaTex, hosted on Unstop.",
   },
-];
+  {
+    name: "REC-AIX 2026 Agentic AI Botathon",
+    badge: "Participation",
+    detail: "Agentic AI hackathon build and presentation at REC.",
+  },
+  {
+    name: "Odoo Hackathon",
+    badge: "Participation",
+    detail: "Full-stack rapid prototyping challenge.",
+  },
+  {
+    name: "Spark Tank Project Expo",
+    badge: "Participation",
+    detail: "College project expo showcase.",
+  },
+] as const;
 
 export const certifications = [
-  { name: "MongoDB Basics", issuer: "MongoDB University" },
-  { name: "Vector Search Fundamentals", issuer: "MongoDB University" },
-  { name: "RAG with MongoDB", issuer: "MongoDB University" },
-  { name: "AI Agents with MongoDB", issuer: "MongoDB University" },
-  { name: "AI Data Strategy with MongoDB", issuer: "MongoDB University" },
-  { name: "Agentic AI Workshop (n8n)", issuer: "Workshop" },
-  { name: "UI/UX Design Workshop", issuer: "Workshop" },
-  { name: "Integrating Generative AI into Business Strategy", issuer: "Course" },
-  { name: "Business English: TOEIC Listening, Reading and Writing preparation", issuer: "Course" },
-];
+  {
+    title: "Microsoft Security Essentials Professional Certificate",
+    issuer: "Microsoft / LinkedIn Learning",
+  },
+  {
+    title: "Microsoft Security Essentials: Concepts, Solutions, and AI-Powered Protection",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "Integrating Generative AI into Business Strategy",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "What Is Generative AI?",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "Introduction to Artificial Intelligence",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "Learning Data Analytics: 1 Foundations",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "Microsoft Project Quick Tips",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "Business English: TOEIC Test Preparation - Listening and Reading",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "Business English: TOEIC Test Preparation - Writing",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "Active Listening: The Secret to Effective Communication",
+    issuer: "LinkedIn Learning",
+  },
+  {
+    title: "MongoDB Basics",
+    issuer: "MongoDB Learning (Completed 31 July 2026)",
+  },
+  {
+    title: "Vector Search Fundamentals",
+    issuer: "MongoDB Learning (Completed 31 July 2026)",
+  },
+  {
+    title: "RAG with MongoDB",
+    issuer: "MongoDB Learning (Completed 31 July 2026)",
+  },
+  {
+    title: "AI Agents with MongoDB",
+    issuer: "MongoDB Learning (Completed 31 July 2026)",
+  },
+  {
+    title: "AI Data Strategy",
+    issuer: "MongoDB Learning (Completed 31 July 2026)",
+  },
+] as const;
 
 export const softSkills = [
   "Creative problem solving",
@@ -601,18 +752,4 @@ export const softSkills = [
   "Innovation",
   "Visual storytelling",
   "Time management",
-];
-
-export const filters = ["All", "AI", "Full-Stack", "Data", "EdTech", "Security"] as const;
-
-export const nav = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#design", label: "Design" },
-  { href: "#presentations", label: "Talks" },
-  { href: "#communities", label: "Clubs" },
-  { href: "#contact", label: "Contact" },
-];
+] as const;

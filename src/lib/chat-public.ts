@@ -5,12 +5,12 @@ export const CHAT_CHIPS = [
   "Show his best projects",
   "Is he available for internships?",
   "Download resume",
-  "Book a call / email him",
-  "Watch Hari's intro",
+  "Email Hari",
+  "Recruiter quick summary",
 ] as const;
 
 export const RECRUITER_PROMPT =
-  "Give a recruiter quick answer: skills, best projects, CGPA, availability and contact.";
+  "Give a recruiter quick summary: skills, best projects, CGPA, availability, and contact.";
 
 export function normalizePrompt(text: string) {
   return text.replace(/\s+/g, " ").trim().toLowerCase();

@@ -1,3 +1,16 @@
 {
-  "installCommand": "npm install --omit=dev --no-audit --no-fund"
+  "installCommand": "npm install --omit=dev --no-audit --no-fund",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "lharivignesh1.cv"
+        }
+      ],
+      "destination": "https://www.lharivignesh1.cv/$1",
+      "permanent": true
+    }
+  ]
 }

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /__grok/
+
+Sitemap: https://www.lharivignesh1.cv/sitemap.xml

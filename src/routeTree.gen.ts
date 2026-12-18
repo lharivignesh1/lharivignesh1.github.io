@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiChatHealthRouteImport } from './routes/api/chat.health'
+import { Route as ApiContactHealthRouteImport } from './routes/api/contact.health'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,43 +31,79 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatHealthRoute = ApiChatHealthRouteImport.update({
   id: '/health',
   path: '/health',
   getParentRoute: () => ApiChatRoute,
+} as any)
+const ApiContactHealthRoute = ApiContactHealthRouteImport.update({
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => ApiContactRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/api/chat': typeof ApiChatRouteWithChildren
+  '/api/contact': typeof ApiContactRouteWithChildren
   '/api/chat/health': typeof ApiChatHealthRoute
+  '/api/contact/health': typeof ApiContactHealthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/api/chat': typeof ApiChatRouteWithChildren
+  '/api/contact': typeof ApiContactRouteWithChildren
   '/api/chat/health': typeof ApiChatHealthRoute
+  '/api/contact/health': typeof ApiContactHealthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/api/chat': typeof ApiChatRouteWithChildren
+  '/api/contact': typeof ApiContactRouteWithChildren
   '/api/chat/health': typeof ApiChatHealthRoute
+  '/api/contact/health': typeof ApiContactHealthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/resume' | '/api/chat' | '/api/chat/health'
+  fullPaths:
+    | '/'
+    | '/resume'
+    | '/api/chat'
+    | '/api/contact'
+    | '/api/chat/health'
+    | '/api/contact/health'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/resume' | '/api/chat' | '/api/chat/health'
-  id: '__root__' | '/' | '/resume' | '/api/chat' | '/api/chat/health'
+  to:
+    | '/'
+    | '/resume'
+    | '/api/chat'
+    | '/api/contact'
+    | '/api/chat/health'
+    | '/api/contact/health'
+  id:
+    | '__root__'
+    | '/'
+    | '/resume'
+    | '/api/chat'
+    | '/api/contact'
+    | '/api/chat/health'
+    | '/api/contact/health'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ResumeRoute: typeof ResumeRoute
   ApiChatRoute: typeof ApiChatRouteWithChildren
+  ApiContactRoute: typeof ApiContactRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -91,12 +129,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat/health': {
       id: '/api/chat/health'
       path: '/health'
       fullPath: '/api/chat/health'
       preLoaderRoute: typeof ApiChatHealthRouteImport
       parentRoute: typeof ApiChatRoute
+    }
+    '/api/contact/health': {
+      id: '/api/contact/health'
+      path: '/health'
+      fullPath: '/api/contact/health'
+      preLoaderRoute: typeof ApiContactHealthRouteImport
+      parentRoute: typeof ApiContactRoute
     }
   }
 }
@@ -112,10 +164,23 @@ const ApiChatRouteChildren: ApiChatRouteChildren = {
 const ApiChatRouteWithChildren =
   ApiChatRoute._addFileChildren(ApiChatRouteChildren)
 
+interface ApiContactRouteChildren {
+  ApiContactHealthRoute: typeof ApiContactHealthRoute
+}
+
+const ApiContactRouteChildren: ApiContactRouteChildren = {
+  ApiContactHealthRoute: ApiContactHealthRoute,
+}
+
+const ApiContactRouteWithChildren = ApiContactRoute._addFileChildren(
+  ApiContactRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ResumeRoute: ResumeRoute,
   ApiChatRoute: ApiChatRouteWithChildren,
+  ApiContactRoute: ApiContactRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
